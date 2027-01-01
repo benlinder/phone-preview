@@ -78,7 +78,7 @@ iframe{display:block;width:100%;height:100%;border:0;border-radius:42px;backgrou
       { id: 'progress', t: 'Progress page', why: 'Already filed with us', k: 'good' }], then: 'Code works, or opened from a link' },
     { id: 'claim', t: 'Claim page', then: 'Continues' },
     { id: 'details', t: 'Name, phone, email', side: [
-      { id: 'question', t: 'Is this you?', why: 'Jr or Sr doesn’t match', cap: 'If yes, carries on', kid: { id: 'not-owner', t: 'Not accepted', why: 'Says no', k: 'stop' } }], then: 'Name matches' },
+      { id: 'question', t: 'Is this you?', why: 'Name mismatch - jr/sr, Jim/James', cap: 'If yes, carries on', kid: { id: 'not-owner', t: 'Not accepted', why: 'Says no', k: 'stop' } }], then: 'Name matches' },
     { id: 'living', t: 'Still live here?', side: [
       { id: 'moved', t: 'Blank address', why: 'Has moved', cap: 'They type it, then carry on' }], then: 'Yes' },
     { id: 'address', t: 'Address filled in', side: [

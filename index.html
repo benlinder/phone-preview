@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Claim Lab phone preview</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Nunito:wght@700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0d1526);--ink:light-dark(#0f1b33,#eef2fb);--soft:light-dark(#54607a,#a7b2c9);--line:light-dark(#d9dfeb,#2a3550);--blue:light-dark(#1d4fb8,#8fb2ff);--on:light-dark(#fff,#0d1526);--stage:light-dark(#1d4fb8,#16264a);--warn:light-dark(#a3330b,#ffb08f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.45 Inter,system-ui,sans-serif;display:grid;grid-template:minmax(0,1fr)/minmax(270px,380px) minmax(0,1fr);overflow:hidden}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+button:focus-visible{outline:3px solid var(--blue);outline-offset:-3px}
+#list{overflow-y:auto;border-right:1px solid var(--line);padding-bottom:24px}
+h1{font:800 26px/1.1 Nunito,Inter,sans-serif;margin:0;padding:22px 20px 4px}
+#list>p{margin:0;padding:0 20px 10px;color:var(--soft);font-size:14px}
+h2{font:700 15px/1.3 Nunito,Inter,sans-serif;margin:0;padding:18px 20px 6px;color:var(--blue)}
+.b{display:flex;justify-content:space-between;gap:10px;align-items:center;width:100%;min-height:44px;padding:8px 20px;text-align:left}
+.b:hover{background:light-dark(#f1f4fb,#17223c)}
+.b[aria-current=true]{background:var(--blue);color:var(--on);font-weight:600}
+.tag{flex:none;font-size:13px;color:var(--soft)}.tag.new{color:var(--blue);font-weight:600}.tag.fix{color:var(--warn);font-weight:600}
+.b[aria-current=true] .tag{color:inherit}
+#stage{background:var(--stage);color:#fff;display:grid;grid-template-rows:auto minmax(0,1fr) auto;padding:16px 20px;gap:12px}
+#about{max-width:620px;margin:0 auto;text-align:center}
+#name{font:700 20px/1.2 Nunito,Inter,sans-serif;margin:0}
+#why{margin:4px 0 0;font-size:15px;color:#e3eafc;min-height:2.9em}
+#pick{display:none}
+#hold{position:relative;display:grid;place-items:center;overflow:hidden}
+#phone{position:absolute;left:50%;top:50%;width:426px;height:724px;padding:12px;border-radius:54px;background:#0b0d12;box-shadow:inset 0 0 0 2px #3c4250;flex:none}
+iframe{display:block;width:100%;height:100%;border:0;border-radius:42px;background:#fff;transition:opacity .12s}
+.busy iframe{opacity:.35}
+#walk{display:flex;gap:8px;align-items:center;justify-content:center}
+#steps{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+#steps button,.go{flex:none;min-height:44px;padding:0 14px;border-radius:22px;border:1px solid #ffffff66;font-size:14px;white-space:nowrap}
+#steps button[aria-current=step]{background:#fff;color:#12306f;font-weight:600;border-color:#fff}
+.go{width:44px;padding:0;font-size:20px;line-height:1}.go:disabled{opacity:.35;cursor:default}
+#stage button:focus-visible{outline-color:#fff;outline-offset:2px}
+#bad{color:#ffd9cc;font-size:14px;margin:0;text-align:center}
+@media(max-width:699px){
+ body{display:block}
+ #list{position:fixed;inset:0;z-index:5;background:var(--bg);border:0;visibility:hidden}
+ .open #list{visibility:visible}
+ #stage{height:100%;padding:0;gap:0}
+ #about{width:100%;max-width:none;padding:6px 12px 8px;text-align:left}
+ #name{display:none}#why{min-height:0;font-size:13px;line-height:1.35;margin:2px 0 0}
+ #pick{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;min-height:44px;padding:0;font-weight:600;text-align:left}
+ #pick span:last-child{flex:none;border:1px solid #ffffff88;border-radius:18px;padding:5px 12px;font-size:14px}
+ #hold{display:block}
+ #phone{position:static;width:100%!important;height:100%!important;padding:0;border-radius:0;transform:none!important;box-shadow:none}
+ iframe{border-radius:0}
+ #walk{padding:6px 8px}#steps{flex:1}
+}
+@media(prefers-reduced-motion:reduce){iframe{transition:none}}
+</style>
+</head>
+<body>
+<nav id="list" aria-label="Branches">
+  <h1>Every path through a claim</h1>
+  <p id="count">Loading the site…</p>
+  <div id="groups"></div>
+</nav>
+<main id="stage">
+  <div id="about">
+    <button id="pick" aria-controls="list"><span id="pickname">Loading…</span><span>All branches</span></button>
+    <p id="name"></p>
+    <p id="why"></p>
+  </div>
+  <div id="hold"><div id="phone"><iframe id="site" src="site.html" title="The Claim Lab website on a phone"></iframe></div></div>
+  <div>
+    <p id="bad" role="status"></p>
+    <div id="walk">
+      <button class="go" id="prev" aria-label="Previous screen">‹</button>
+      <div id="steps"></div>
+      <button class="go" id="next" aria-label="Next screen">›</button>
+    </div>
+  </div>
+</main>
+<script>
+{
+  const $ = (id) => document.getElementById(id), site = $('site');
+  let all = [], cur = null, step = 0;
+  const TAG = {};
+  const el = (tag, props, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; };
+  const ask = () => site.contentWindow.postMessage({ go: cur.id, step }, '*');
+
+  const marks = () => {
+    [...$('steps').children].forEach((b, i) => {
+      if (i === step) { b.setAttribute('aria-current', 'step'); const s = $('steps'); s.scrollLeft = b.offsetLeft - s.offsetLeft - (s.clientWidth - b.offsetWidth) / 2; }
+      else b.removeAttribute('aria-current');
+    });
+    $('prev').disabled = step === 0; $('next').disabled = step === cur.steps.length - 1;
+  };
+  const move = (n) => { if (!cur || n < 0 || n >= cur.steps.length) return; step = n; marks(); ask(); };
+  const choose = (id, n = 0) => {
+    cur = all.find((b) => b.id === id) || all[0]; step = n;
+    $('name').textContent = $('pickname').textContent = cur.t; $('why').textContent = cur.why || 'Preview with made-up details. Nothing is sent.';
+    document.querySelectorAll('.b').forEach((b) => b.setAttribute('aria-current', b.dataset.id === cur.id));
+    $('steps').replaceChildren(...cur.steps.map((l, i) => el('button', { textContent: l, onclick: () => move(i) })));
+    document.body.classList.remove('open'); marks(); ask();
+  };
+  const build = () => {
+    $('count').textContent = all.length + ' branches. Made-up details; nothing is sent.';
+    const groups = [...new Set(all.map((b) => b.g))];
+    $('groups').replaceChildren(...groups.flatMap((g) => [el('h2', { textContent: g }), ...all.filter((b) => b.g === g).map((b) => {
+      const e = el('button', { className: 'b', onclick: () => { choose(b.id); history.replaceState(null, '', '#' + b.id); } }, el('span', { textContent: b.t }));
+      e.dataset.id = b.id; if (b.tag) e.append(el('span', { className: 'tag ' + b.tag, textContent: TAG[b.tag] })); return e;
+    })]));
+    choose(location.hash.slice(1) || 'name-matches');
+  };
+  addEventListener('message', (e) => {
+    const m = e.data; if (e.source !== site.contentWindow || !m || !m.claimlab) return;
+    if (m.branches) { all = m.branches; build(); }
+    if (m.busy) { document.body.classList.add('busy'); $('bad').textContent = ''; }
+    if ('at' in m && cur && m.id === cur.id) { document.body.classList.remove('busy'); step = m.at; marks(); $('bad').textContent = m.ok ? '' : 'This screen did not load. Tap the step again.'; }
+  });
+  $('prev').onclick = () => move(step - 1); $('next').onclick = () => move(step + 1);
+  $('pick').onclick = () => document.body.classList.add('open');
+  addEventListener('keydown', (e) => { if (e.key === 'ArrowRight') move(step + 1); if (e.key === 'ArrowLeft') move(step - 1); if (e.key === 'Escape') document.body.classList.remove('open'); });
+  addEventListener('hashchange', () => { if (all.length) choose(location.hash.slice(1)); });
+  const fit = () => { const h = $('hold'); $('phone').style.transform = 'translate(-50%,-50%) scale(' + Math.min(1, h.clientHeight / 724, h.clientWidth / 426) + ')'; };
+  const sized = new ResizeObserver(fit); sized.observe($('hold'));
+}
+</script>
+</body>
+</html>
